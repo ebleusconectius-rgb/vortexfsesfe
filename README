@@ -1,0 +1,103 @@
+# ⚡ Vortex Store — Bot de Ticket
+
+Bot de ticket profissional para o servidor **Vortex Store** no Discord.
+
+---
+
+## 📋 Funcionalidades
+
+- 🎫 Painel de abertura de tickets com Select Menu
+- 4 categorias de atendimento (Dúvidas, Problema/Erro, Comprar, Outro)
+- Canal privado criado automaticamente por ticket
+- Botões de staff: **Sair**, **Assumir**, **Painel Staff**, **Deletar**
+- Painel Staff com informações detalhadas do ticket
+- Sistema de logs automático
+- Verificação de ticket duplicado (um por usuário)
+- Slash command `/setup` para enviar o painel
+- Paleta de cores amarelo dourado (Vortex Store)
+
+---
+
+## 🚀 Como configurar
+
+### 1. Instalar Node.js
+Baixe e instale o Node.js 18+ em: https://nodejs.org
+
+### 2. Criar o Bot no Discord
+1. Acesse https://discord.com/developers/applications
+2. Clique em **New Application** → dê um nome (ex: Vortex Ticket)
+3. Vá em **Bot** → clique em **Add Bot**
+4. Em **Privileged Gateway Intents**, ative:
+   - ✅ SERVER MEMBERS INTENT
+   - ✅ MESSAGE CONTENT INTENT
+5. Clique em **Reset Token** e copie o token
+6. Vá em **OAuth2 → URL Generator**:
+   - Scopes: `bot`, `applications.commands`
+   - Bot Permissions: `Administrator`
+7. Copie o link gerado e convide o bot para o servidor
+
+### 3. Configurar o arquivo `index.js`
+Abra o `index.js` e edite a seção **CONFIGURAÇÕES**:
+
+```js
+const config = {
+  token: 'SEU_TOKEN_AQUI',          // Cole o token do bot
+  guildId: 'ID_DO_SEU_SERVIDOR',    // Clique direito no servidor → Copiar ID
+  staffRoleId: 'ID_DO_CARGO_STAFF', // Clique direito no cargo → Copiar ID
+  categoryId: 'ID_DA_CATEGORIA',    // Clique direito na categoria → Copiar ID
+  logChannelId: 'ID_DO_CANAL_LOGS', // Clique direito no canal → Copiar ID
+  ...
+};
+```
+
+> 💡 Para ver os IDs, ative o **Modo Desenvolvedor** no Discord:
+> Configurações → Avançado → Modo Desenvolvedor ✅
+
+### 4. Instalar dependências e iniciar
+
+```bash
+# Instale as dependências
+npm install
+
+# Inicie o bot
+npm start
+```
+
+### 5. Enviar o painel no Discord
+No canal desejado, digite:
+```
+/setup
+```
+O painel de tickets será enviado automaticamente! ✅
+
+---
+
+## 📁 Estrutura dos arquivos
+
+```
+vortex-ticket-bot/
+├── index.js       ← Código principal do bot
+├── package.json   ← Dependências
+└── README.md      ← Este arquivo
+```
+
+---
+
+## ❓ Dúvidas comuns
+
+**O bot não responde:**
+- Verifique se o token está correto
+- Confirme que os Intents estão ativados no painel do dev
+
+**Os tickets não criam o canal:**
+- Verifique se o `categoryId` está correto
+- Confirme que o bot tem permissão de Gerenciar Canais
+
+**O comando /setup não aparece:**
+- Aguarde até 1 minuto após iniciar o bot
+- Verifique se o `guildId` está correto
+
+---
+
+## 📞 Suporte
+Bot desenvolvido especialmente para a **⚡ Vortex Store**.
